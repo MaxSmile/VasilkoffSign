@@ -10,12 +10,17 @@
  *
  * - DATABASE_URL / DATABASE_URL_UNPOOLED: set by hand, or by Neon through
  *   the Vercel Marketplace.
+ * - SIGN_DATABASE_URL / SIGN_DATABASE_URL_UNPOOLED: prefixed Neon variables
+ *   created when the Neon store is connected with the "SIGN" prefix.
  * - POSTGRES_URL / POSTGRES_URL_NON_POOLING: set by Supabase through the
  *   Vercel Marketplace.
+ * - SIGN_URL / SIGN_URL_NON_POOLING: prefixed Postgres URL fallback.
  */
 const DATABASE_URL_PAIRS = [
   ["DATABASE_URL", "DATABASE_URL_UNPOOLED"],
+  ["SIGN_DATABASE_URL", "SIGN_DATABASE_URL_UNPOOLED"],
   ["POSTGRES_URL", "POSTGRES_URL_NON_POOLING"],
+  ["SIGN_URL", "SIGN_URL_NON_POOLING"],
 ];
 
 export const DATABASE_URL_VARIABLES = DATABASE_URL_PAIRS.map(

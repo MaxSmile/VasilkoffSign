@@ -31,6 +31,26 @@ test("migrations prefer the direct URL that belongs to the URL in use", () => {
     }),
     { name: "POSTGRES_URL_NON_POOLING", value: "postgres://b-direct" },
   );
+  assert.deepEqual(
+    resolveMigrationDatabaseUrl({
+      SIGN_DATABASE_URL: "postgres://sign",
+      SIGN_DATABASE_URL_UNPOOLED: "postgres://sign-direct",
+    }),
+    { name: "SIGN_DATABASE_URL_UNPOOLED", value: "postgres://sign-direct" },
+  );
+  assert.deepEqual(
+    resolveDatabaseUrl({
+      SIGN_DATABASE_URL: "postgres://sign",
+    }),
+    { name: "SIGN_DATABASE_URL", value: "postgres://sign" },
+  );
+  assert.deepEqual(
+    resolveDatabaseUrl({
+      DATABASE_URL: "postgres://primary",
+      SIGN_DATABASE_URL: "postgres://sign",
+    }),
+    { name: "DATABASE_URL", value: "postgres://primary" },
+  );
   assert.equal(resolveMigrationDatabaseUrl({}), null);
 });
 
