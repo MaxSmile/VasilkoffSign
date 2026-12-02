@@ -1834,7 +1834,7 @@ test("an administrator makes an API key and a webhook, an app sends and download
 
   await test.step("a webhook endpoint is added in Settings, and its test event arrives signed", async () => {
     await page
-      .getByPlaceholder("https://app.example.com/webhooks/signudoc")
+      .getByPlaceholder("https://app.example.com/webhooks/vasilkoff-sign")
       .fill(receiver.url);
     await page
       .getByPlaceholder("What this endpoint is for")

@@ -5,8 +5,8 @@
 // per address, and a Vercel function shares its address with others, so the
 // answer is kept for a while and a failure is reported, never thrown.
 
-export const UPSTREAM_OWNER = "NYLLON-SOFTWARE";
-export const UPSTREAM_REPO = "SignuDoc";
+export const UPSTREAM_OWNER = "MaxSmile";
+export const UPSTREAM_REPO = "VasilkoffSign";
 export const UPSTREAM_SLUG = `${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
 export const UPSTREAM_RELEASES_URL = `https://github.com/${UPSTREAM_SLUG}/releases`;
 export const UPDATE_WORKFLOW_FILE = "update-signudoc.yml";
@@ -198,7 +198,7 @@ export function toReleaseInfo(payload: unknown): ReleaseInfo | null {
   const name =
     typeof record.name === "string" && record.name.trim()
       ? record.name.trim()
-      : `SignuDoc ${version}`;
+      : `Vasilkoff Sign ${version}`;
 
   return {
     name: name.slice(0, 200),
@@ -273,7 +273,7 @@ async function fetchLatest(
       cache: "no-store",
       headers: {
         accept: "application/vnd.github+json",
-        "user-agent": "SignuDoc-update-check",
+        "user-agent": "VasilkoffSign-update-check",
         "x-github-api-version": "2022-11-28",
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -283,7 +283,7 @@ async function fetchLatest(
   }
 
   if (response.status === 404) {
-    return fail("SignuDoc has no published release yet.");
+    return fail("Vasilkoff Sign has no published release yet.");
   }
 
   if (response.status === 403 || response.status === 429) {
