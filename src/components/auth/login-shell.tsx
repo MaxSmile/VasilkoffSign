@@ -448,7 +448,7 @@ function LiveLoginShell({
                   label="Email"
                   name="login-email"
                   onChange={handleChange("email")}
-                  placeholder="jane@acmecorp.com"
+                  placeholder="name@vasilkoff.com"
                   readOnly={formLocked}
                   type="email"
                   value={values.email}
@@ -600,7 +600,7 @@ function ForgotPasswordDialog({
               label="Email"
               name="forgot-password-email"
               onChange={onEmailChange}
-              placeholder="jane@acmecorp.com"
+              placeholder="name@vasilkoff.com"
               readOnly={isSubmitting}
               type="email"
               value={email}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { useBranding } from "@/components/layout/branding-provider";
-import { SIGNUDOC_NAME, SIGNUDOC_URL } from "@/lib/branding";
+import { BRAND_ORGANIZATION_NAME, BRAND_SITE_URL } from "@/lib/branding";
 import { PUBLIC_COPYRIGHT_YEAR, publicFooterLinks } from "@/lib/legal";
 import { cn } from "@/lib/cn";
 import { PERMITTED_USE_PATH } from "@/lib/permitted-uses";
@@ -76,7 +76,10 @@ export function PublicLegalFooter({
       <div className={cn("page-width py-7", contentClassName)}>
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-[0.8125rem] text-(--tertiary)">
-            © {PUBLIC_COPYRIGHT_YEAR} {branding.productName}
+            © {PUBLIC_COPYRIGHT_YEAR}{" "}
+            {branding.hosted
+              ? branding.productName
+              : (branding.organizationName ?? BRAND_ORGANIZATION_NAME)}
           </p>
 
           {links.length > 0 ? (
@@ -111,11 +114,11 @@ export function PublicLegalFooter({
           {branding.hosted ? null : (
             <a
               className={resolvedLinkClassName}
-              href={SIGNUDOC_URL}
-              rel="noreferrer"
+              href={BRAND_SITE_URL}
+              rel="noopener noreferrer"
               target="_blank"
             >
-              Powered by {SIGNUDOC_NAME}
+              vasilkoff.com
             </a>
           )}
         </div>

@@ -9,9 +9,15 @@ import type { ResolvedSettings } from "./settings.ts";
 // SignuDoc run as a public service: its own name, landing page and legal
 // pages. An install's own logo and color are not used there.
 
-export const SIGNUDOC_NAME = "SignuDoc";
-// The project's home is its repository. There is no SignuDoc-run site that
-// an install should send its visitors to, and no address there to write to.
+export const BRAND_NAME = "Vasilkoff Sign";
+export const BRAND_ORGANIZATION_NAME = "Vasilkoff Ltd";
+export const BRAND_SITE_URL = "https://vasilkoff.com";
+export const BRAND_TERMS_URL = "https://vasilkoff.com/terms-conditions";
+export const BRAND_PRIVACY_URL = "https://vasilkoff.com/privacy-policy";
+export const BRAND_DEFAULT_LOGO_PATH = "/brand/vasilkoff-logo.png";
+
+export const SIGNUDOC_NAME = BRAND_NAME;
+// Upstream repository for update checks and MIT attribution.
 export const SIGNUDOC_URL = "https://github.com/NYLLON-SOFTWARE/SignuDoc";
 
 /** Where the install's logo is served. Public: it is shown to signers. */
@@ -93,10 +99,10 @@ export function buildBranding(settings: ResolvedSettings): Branding {
         ? null
         : buildBrandLogoPath(settings.logoVersion),
     organizationName,
-    privacyUrl: settings.privacyUrl,
-    productName: organizationName ?? SIGNUDOC_NAME,
+    privacyUrl: settings.privacyUrl ?? BRAND_PRIVACY_URL,
+    productName: organizationName ?? BRAND_NAME,
     signupAvailable,
     supportAddress: settings.supportAddress,
-    termsUrl: settings.termsUrl,
+    termsUrl: settings.termsUrl ?? BRAND_TERMS_URL,
   };
 }

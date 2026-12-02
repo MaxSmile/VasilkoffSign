@@ -56,7 +56,7 @@ test("a neutral install with nothing else set links its signer privacy notice an
       "Privacy notice:",
       "https://sign.acme.com/signer-privacy",
       "",
-      "Sent by Acme Corp using SignuDoc.",
+      "Sent by Acme Corp.",
     ].join("\n"),
   );
 });
@@ -86,7 +86,7 @@ test("a neutral install links to the organization's own pages and support addres
       "",
       "Questions? Contact help@acme.com.",
       "",
-      "Sent by Acme Corp using SignuDoc.",
+      "Sent by Acme Corp.",
     ].join("\n"),
   );
   assert.match(
@@ -95,14 +95,14 @@ test("a neutral install links to the organization's own pages and support addres
   );
 });
 
-test("an install that has not been named yet does not invent a name", () => {
+test("an install that has not been named yet uses Vasilkoff Sign as the sender name", () => {
   const result = withUserEmailLegalFooter(
     body,
-    { ...neutral, organizationName: null, productName: "SignuDoc" },
+    { ...neutral, organizationName: null, productName: "Vasilkoff Sign" },
     env,
   );
 
-  assert.match(result.textBody, /\n\nSent using SignuDoc\.$/);
+  assert.match(result.textBody, /\n\nSent by Vasilkoff Sign\.$/);
   assert.doesNotMatch(result.textBody, /Acme/);
 });
 
@@ -117,15 +117,41 @@ test("the organization's name and links are escaped in the HTML part", () => {
     env,
   );
 
-  assert.match(result.htmlBody, /Sent by Harbour &amp; &lt;Finch&gt; using/);
+  assert.match(result.htmlBody, /Sent by Harbour &amp; &lt;Finch&gt;\./);
   assert.doesNotMatch(result.htmlBody, /<Finch>/);
   assert.doesNotMatch(result.htmlBody, /b="2"/);
   // The plain-text part is not HTML and carries the name as it is.
-  assert.match(result.textBody, /Sent by Harbour & <Finch> using SignuDoc\./);
+  assert.match(result.textBody, /Sent by Harbour & <Finch>\./);
 });
 
 test("a neutral install with no links does not need to know its own URL", () => {
   assert.doesNotThrow(() => withUserEmailLegalFooter(body, neutral, {}));
+});
+
+test("a neutral install with only absolute legal URLs does not need APP_URL", () => {
+  const result = withUserEmailLegalFooter(
+    body,
+    {
+      ...neutral,
+      privacyUrl: "https://vasilkoff.com/privacy-policy",
+      termsUrl: "https://vasilkoff.com/terms-conditions",
+    },
+    {},
+  );
+
+  assert.match(result.textBody, /https:\/\/vasilkoff\.com\/terms-conditions/);
+  assert.match(result.textBody, /https:\/\/vasilkoff\.com\/privacy-policy/);
+});
+
+test("an install without a custom logo falls back to the default Vasilkoff logo when APP_URL is known", () => {
+  const result = withUserEmailLegalFooter(body, neutral, env);
+
+  assert.ok(
+    result.htmlBody.startsWith(
+      '<p style="margin:0 0 24px;"><img src="https://sign.acme.com/brand/vasilkoff-logo.png" alt="Acme Corp"',
+    ),
+  );
+  assert.doesNotMatch(result.textBody, /vasilkoff-logo\.png/);
 });
 
 test("an install with a logo puts it at the top of the HTML part only", () => {

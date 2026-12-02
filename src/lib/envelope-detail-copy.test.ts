@@ -38,7 +38,7 @@ test("automatic reminder copy and editability reflect embedded vs email delivery
       delivery: "embedded",
       reminderIntervalDays: null,
     }),
-    "SignuDoc does not send automatic reminders for embedded envelopes.",
+    "Vasilkoff Sign does not send automatic reminders for embedded envelopes.",
   );
   // Even if a pre-existing DB row had a saved interval, embedded delivery
   // never shows an active schedule.
@@ -47,7 +47,7 @@ test("automatic reminder copy and editability reflect embedded vs email delivery
       delivery: "embedded",
       reminderIntervalDays: 5,
     }),
-    "SignuDoc does not send automatic reminders for embedded envelopes.",
+    "Vasilkoff Sign does not send automatic reminders for embedded envelopes.",
   );
   assert.equal(
     describeAutomaticReminders({

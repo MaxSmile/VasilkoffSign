@@ -2884,7 +2884,7 @@ export async function sendDraftEnvelope(
 
   if (hasApprovers && signatureLevel !== "simple") {
     throw new EnvelopeMutationError(
-      "Approvers work with SignuDoc signatures only. Send with simple signatures, or make the approvers signers.",
+      "Approvers work with Vasilkoff Sign signatures only. Send with simple signatures, or make the approvers signers.",
       400,
     );
   }
@@ -3975,7 +3975,7 @@ export async function changeEnvelopeReminders(
 
     if (envelope.status === "sent" && envelope.delivery === "embedded") {
       throw new EnvelopeMutationError(
-        "This envelope is signed in another app, so SignuDoc does not send automatic reminders for it.",
+        "This envelope is signed in another app, so Vasilkoff Sign does not send automatic reminders for it.",
         409,
       );
     }

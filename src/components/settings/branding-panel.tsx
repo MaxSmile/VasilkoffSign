@@ -248,7 +248,7 @@ export function BrandingPanel({
             >
               {darkened
                 ? "This color is too light for white text to be read on it, so a darker shade of it is used."
-                : "Six letters and digits, such as #1a73e8. Leave empty for the default. Saved with the button below."}
+                : "Six letters and digits, such as #7f1d1d. Leave empty for the default. Saved with the button below."}
             </p>
           )}
         </div>

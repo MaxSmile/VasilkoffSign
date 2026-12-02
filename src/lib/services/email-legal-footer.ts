@@ -1,4 +1,8 @@
-import { SIGNUDOC_NAME, type Branding } from "../branding.ts";
+import {
+  BRAND_DEFAULT_LOGO_PATH,
+  BRAND_NAME,
+  type Branding,
+} from "../branding.ts";
 import { getEnv, type EnvSource } from "../utils/env.ts";
 import { escapeHtml } from "../utils/html.ts";
 import { requireConfigValue } from "./service-config.ts";
@@ -12,6 +16,10 @@ type FooterLink = {
   label: string;
   url: string;
 };
+
+function isAbsoluteWebUrl(url: string): boolean {
+  return /^https?:\/\//i.test(url);
+}
 
 // Links may be pages on this site ("/terms") or the organization's own
 // absolute URLs. Either way the email gets an absolute URL.
@@ -33,27 +41,32 @@ function buildFooterLinks(branding: Branding, env: EnvSource): FooterLink[] {
     return [];
   }
 
-  const appUrl = requireConfigValue("app", "APP_URL", getEnv(env).appUrl);
+  const configuredAppUrl = getEnv(env).appUrl;
+  const needsAppUrl = links.some(([, url]) => !isAbsoluteWebUrl(url));
+  const appUrl = needsAppUrl
+    ? requireConfigValue("app", "APP_URL", configuredAppUrl)
+    : configuredAppUrl;
 
   return links.map(([label, url]) => ({
     label,
-    url: new URL(url, appUrl).toString(),
+    url: isAbsoluteWebUrl(url) ? url : new URL(url, appUrl!).toString(),
   }));
 }
 
 /**
- * The install's logo for the top of an email, or nothing when it has none.
- * Email programs fetch it from this site, so it needs the site's address;
- * many hide pictures until asked, which is why the name is the alt text.
+ * The install's logo for the top of an email, or the default Vasilkoff logo
+ * in private organization mode when the site's address is known.
  */
 function buildLogoHeader(branding: Branding, env: EnvSource): string {
   const appUrl = getEnv(env).appUrl;
+  const logoPath =
+    branding.logoUrl ?? (branding.hosted ? null : BRAND_DEFAULT_LOGO_PATH);
 
-  if (!branding.logoUrl || !appUrl) {
+  if (!logoPath || !appUrl) {
     return "";
   }
 
-  const source = new URL(branding.logoUrl, appUrl).toString();
+  const source = new URL(logoPath, appUrl).toString();
 
   return [
     '<p style="margin:0 0 24px;">',
@@ -66,9 +79,8 @@ function buildLogoHeader(branding: Branding, env: EnvSource): string {
 /**
  * Appends the footer every email to a person carries: the install's terms,
  * privacy and contact links, where it has them. On a neutral install the
- * footer also names the organization's support address and says the message
- * was sent with SignuDoc, and the organization's logo, when it has one,
- * goes at the top.
+ * footer also names the organization's support address and sender, and the
+ * logo goes at the top.
  */
 export function withUserEmailLegalFooter(
   input: EmailBodyContent,
@@ -94,8 +106,8 @@ export function withUserEmailLegalFooter(
     }
 
     const sentBy = branding.organizationName
-      ? `Sent by ${branding.organizationName} using ${SIGNUDOC_NAME}.`
-      : `Sent using ${SIGNUDOC_NAME}.`;
+      ? `Sent by ${branding.organizationName}.`
+      : `Sent by ${BRAND_NAME}.`;
 
     textLines.push("", sentBy);
     htmlLines.push(escapeHtml(sentBy));

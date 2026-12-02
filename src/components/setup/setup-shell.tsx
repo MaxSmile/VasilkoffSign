@@ -433,7 +433,7 @@ function SetupForm({
           label="Organization name"
           name="setup-organization-name"
           onChange={handleChange("organizationName")}
-          placeholder="Acme Corp"
+          placeholder="Vasilkoff Ltd"
           readOnly={false}
           value={values.organizationName}
         />
@@ -448,7 +448,7 @@ function SetupForm({
             label="Support email"
             name="setup-support-address"
             onChange={handleChange("supportAddress")}
-            placeholder="help@acmecorp.com"
+            placeholder="sp@vasilkoff.com"
             readOnly={false}
             type="email"
             value={values.supportAddress}
@@ -464,7 +464,7 @@ function SetupForm({
               label="Your name"
               name="setup-full-name"
               onChange={handleChange("fullName")}
-              placeholder="Jane Smith"
+              placeholder="Maxim Vasilkov"
               readOnly={false}
               value={values.fullName}
             />
@@ -478,7 +478,7 @@ function SetupForm({
               label="Your email"
               name="setup-email"
               onChange={handleChange("email")}
-              placeholder="jane@acmecorp.com"
+              placeholder="name@vasilkoff.com"
               readOnly={false}
               type="email"
               value={values.email}
@@ -635,7 +635,7 @@ function SenderFields({
           inputMode="url"
           name="setup-sender-domain"
           onChange={onChange("rootDomain")}
-          placeholder="acmecorp.com"
+          placeholder="vasilkoff.com"
           spellCheck={false}
           value={parts.rootDomain}
           {...passwordManagerIgnore}
@@ -649,7 +649,7 @@ function SenderFields({
               ? "The domain the Resend integration was set up with on Vercel."
               : source === "guess"
                 ? "Filled in from this site's address and the emails above. Change it if your organization uses another domain."
-                : "The domain your organization's email uses, such as acmecorp.com.")}
+                : "The domain your organization's email uses, such as vasilkoff.com.")}
         </p>
       </div>
 
@@ -676,7 +676,7 @@ function SenderFields({
             {...passwordManagerIgnore}
           />
           <span className="min-w-0 truncate text-sm text-(--secondary)">
-            .{rootDomain || "acmecorp.com"}
+            .{rootDomain || "vasilkoff.com"}
           </span>
         </div>
         <p
@@ -685,7 +685,7 @@ function SenderFields({
         >
           {errors.subdomain ??
             (subdomain
-              ? `Recommended. Mail comes from ${sendingDomain ?? `${subdomain}.acmecorp.com`}, so its DNS records and sending reputation stay apart from your everyday email. Clear it to send from ${rootDomain || "the domain"} itself.`
+              ? `Recommended. Mail comes from ${sendingDomain ?? `${subdomain}.vasilkoff.com`}, so its DNS records and sending reputation stay apart from your everyday email. Clear it to send from ${rootDomain || "the domain"} itself.`
               : `Mail will come from ${rootDomain || "the domain"} itself. A subdomain such as ${DEFAULT_SENDING_SUBDOMAIN} keeps it apart from your everyday email.`)}
         </p>
       </div>
@@ -712,7 +712,7 @@ function SenderFields({
             {...passwordManagerIgnore}
           />
           <span className="min-w-0 truncate text-sm text-(--secondary)">
-            @{sendingDomain ?? "acmecorp.com"}
+            @{sendingDomain ?? "vasilkoff.com"}
           </span>
         </div>
         <p

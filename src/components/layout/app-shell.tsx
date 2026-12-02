@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { BRAND_SITE_URL } from "@/lib/branding";
 import { authClient } from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
 import { getInitials } from "@/lib/initials";
@@ -67,7 +68,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 bg-[rgba(243,244,248,0.86)] backdrop-blur-md">
+      <header className="sticky top-0 z-30 bg-[rgba(246,246,246,0.88)] backdrop-blur-md">
         <div className="page-width flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 sm:py-4">
           <div className="flex min-w-0 items-center gap-7">
             <Brand href="/" />
@@ -89,7 +90,7 @@ export function AppShell({
             <DropdownMenuTrigger asChild>
               <button
                 aria-label={`Account menu for ${user.name}`}
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffd9c2] text-[0.8125rem] font-bold text-[#7a3412] transition hover:ring-4 hover:ring-[rgba(28,29,43,0.06)]"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-(--accent-soft) text-[0.8125rem] font-bold text-(--accent-ink) transition hover:ring-4 hover:ring-[rgba(28,29,43,0.06)]"
                 type="button"
               >
                 {initials}
@@ -107,6 +108,15 @@ export function AppShell({
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/settings">Settings</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <a
+                  href={BRAND_SITE_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Vasilkoff.com
+                </a>
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabled={isSigningOut}

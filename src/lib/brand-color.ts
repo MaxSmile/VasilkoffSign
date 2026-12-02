@@ -20,16 +20,16 @@ export type BrandPalette = {
 };
 
 /** The accent the design ships with. Keep in step with globals.css. */
-export const DEFAULT_BRAND_COLOR = "#5340d6";
+export const DEFAULT_BRAND_COLOR = "#7f1d1d";
 
 export const DEFAULT_BRAND_PALETTE: BrandPalette = {
   accent: DEFAULT_BRAND_COLOR,
-  accentHover: "#4433b8",
-  accentInk: "#4433b8",
-  accentRgb: "83 64 214",
-  accentSoft: "#ece9fd",
-  accentSoftHover: "#e0dbfb",
-  accentSofter: "#f4f2ff",
+  accentHover: "#6b1818",
+  accentInk: "#6b1818",
+  accentRgb: "127 29 29",
+  accentSoft: "#f1e6e6",
+  accentSoftHover: "#e8d6d6",
+  accentSofter: "#f7f0f0",
 };
 
 type Rgb = [red: number, green: number, blue: number];

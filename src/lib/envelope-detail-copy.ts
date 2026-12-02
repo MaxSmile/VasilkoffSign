@@ -30,7 +30,7 @@ export function describeAutomaticReminders(input: {
   reminderIntervalDays: number | null;
 }): string {
   if (input.delivery === "embedded") {
-    return "SignuDoc does not send automatic reminders for embedded envelopes.";
+    return "Vasilkoff Sign does not send automatic reminders for embedded envelopes.";
   }
 
   return input.reminderIntervalDays === null

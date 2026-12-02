@@ -9,6 +9,7 @@ import {
 import forge from "node-forge";
 import type { PDFDocument } from "pdf-lib";
 
+import { BRAND_NAME } from "../branding.ts";
 import { truncateToWholeCharacters } from "../text-truncate.ts";
 import { children, elementBytes, readTlv } from "./der.ts";
 
@@ -413,7 +414,7 @@ export async function prepareSealedPdf(
   options: SealOptions,
 ): Promise<PreparedSealPdf> {
   pdflibAddPlaceholder({
-    appName: "SignuDoc",
+    appName: BRAND_NAME,
     contactInfo: options.contactInfo ?? "",
     location: options.location ?? "",
     name: options.name,

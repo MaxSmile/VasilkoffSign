@@ -180,7 +180,7 @@ function SignupFormCard({
               label="Email"
               name="signup-email"
               onChange={onEmailChange}
-              placeholder="jane@acmecorp.com"
+              placeholder="name@vasilkoff.com"
               readOnly={formLocked}
               type="email"
               value={values.email}

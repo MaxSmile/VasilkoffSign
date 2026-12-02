@@ -50,8 +50,9 @@
  * cannot be undone.
  */
 :root {
-  --page: #f3f4f8;
-  --bg: #f3f4f8;
+  --page: #f6f6f6;
+  --bg: #f6f6f6;
+  --surface: #ffffff;
   --paper: #ffffff;
   --paper-raised: #ffffff;
   --fg: #1c1d2b;
@@ -62,13 +63,13 @@
    * The accent and its shades. An install with its own color replaces all
    * of these together, from a rule the layout adds (see brand-color.ts).
    */
-  --accent: #5340d6;
-  --accent-rgb: 83 64 214;
-  --accent-hover: #4433b8;
-  --accent-soft: #ece9fd;
-  --accent-soft-hover: #e0dbfb;
-  --accent-softer: #f4f2ff;
-  --accent-ink: #4433b8;
+  --accent: #7f1d1d;
+  --accent-rgb: 127 29 29;
+  --accent-hover: #6b1818;
+  --accent-soft: #f1e6e6;
+  --accent-soft-hover: #e8d6d6;
+  --accent-softer: #f7f0f0;
+  --accent-ink: #6b1818;
   --danger: #b42318;
   --danger-hover: #912018;
   --danger-soft: #fdebea;
@@ -83,7 +84,7 @@
   --border-strong: #cfd0dc;
   --border-hover: #b4b6c6;
   --hover: rgba(28, 29, 43, 0.05);
-  --shell-wash: #f3f4f8;
+  --shell-wash: #f6f6f6;
   --canvas-wash: #e9eaf1;
   --shadow-soft: 0 18px 40px rgba(28, 29, 43, 0.12);
   --shadow-card: 0 2px 6px rgba(28, 29, 43, 0.04);
@@ -120,7 +121,7 @@
     background: var(--page);
     color: var(--fg);
     font-family:
-      var(--font-ui), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      var(--font-ui), "Mulish", ui-sans-serif, system-ui, sans-serif;
     letter-spacing: -0.005em;
     text-rendering: optimizeLegibility;
   }

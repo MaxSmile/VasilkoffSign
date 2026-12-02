@@ -331,7 +331,7 @@ export function OrganizationSettings({
                   label="Email domains"
                   name="allowed-email-domains"
                   onChange={handleChange("allowedEmailDomains")}
-                  placeholder="yourcompany.com"
+                  placeholder="vasilkoff.com"
                   readOnly={false}
                   value={values.allowedEmailDomains}
                 />
@@ -350,12 +350,12 @@ export function OrganizationSettings({
                 helper={
                   values.senderAddressFromEnv
                     ? "Set by the RESEND_FROM_EMAIL environment variable."
-                    : "The address emails come from, at a domain you own. A subdomain such as notifications@sign.yourcompany.com keeps this site's mail apart from your everyday email."
+                    : "The address emails come from, at a domain you own. A subdomain such as notifications@sign.vasilkoff.com keeps this site's mail apart from your everyday email."
                 }
                 label="Send email from"
                 name="sender-address"
                 onChange={handleChange("senderAddress")}
-                placeholder="sign@yourcompany.com"
+                placeholder="notifications@sign.vasilkoff.com"
                 readOnly={values.senderAddressFromEnv}
                 type="email"
                 value={values.senderAddress}
@@ -371,7 +371,7 @@ export function OrganizationSettings({
                 label="Support address"
                 name="support-address"
                 onChange={handleChange("supportAddress")}
-                placeholder="help@yourcompany.com"
+                placeholder="sp@vasilkoff.com"
                 readOnly={values.supportAddressFromEnv}
                 type="email"
                 value={values.supportAddress}
@@ -397,7 +397,7 @@ export function OrganizationSettings({
                   label="Terms link"
                   name="terms-url"
                   onChange={handleChange("termsUrl")}
-                  placeholder="https://yourcompany.com/terms"
+                  placeholder="https://vasilkoff.com/terms-conditions"
                   readOnly={false}
                   value={values.termsUrl}
                 />
@@ -407,7 +407,7 @@ export function OrganizationSettings({
                   label="Privacy policy link"
                   name="privacy-url"
                   onChange={handleChange("privacyUrl")}
-                  placeholder="https://yourcompany.com/privacy"
+                  placeholder="https://vasilkoff.com/privacy-policy"
                   readOnly={false}
                   value={values.privacyUrl}
                 />

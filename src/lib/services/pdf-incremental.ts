@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 
+import { BRAND_NAME } from "../branding.ts";
+
 import {
   PDFArray,
   PDFDict,
@@ -656,7 +658,7 @@ export async function appendDocumentTimestamp(
   const fieldRef = allocate();
   const objects: UpdatedObject[] = [];
   // Field names must differ; the object number does.
-  const fieldName = `SignuDoc archive timestamp ${String(fieldRef.number)}`;
+  const fieldName = `${BRAND_NAME} archive timestamp ${String(fieldRef.number)}`;
 
   objects.push({
     body: Buffer.from(

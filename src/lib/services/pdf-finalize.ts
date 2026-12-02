@@ -23,6 +23,7 @@ import {
   type DisplayedPageGeometry,
   type StoredPageSize,
 } from "./pdf-page-geometry.ts";
+import { BRAND_NAME } from "../branding.ts";
 import { sha256Hex } from "./pdf-seal.ts";
 import { getBranding } from "../settings.ts";
 import {
@@ -650,8 +651,8 @@ function getEnvelopeStatusLabel(status: EnvelopeRecord["status"]): string {
 
 function getCertificateTitle(envelope: EnvelopeRecord): string {
   return envelope.status === "completed"
-    ? "SignuDoc Certificate of Completion"
-    : "SignuDoc Audit Certificate";
+    ? `${BRAND_NAME} Certificate of Completion`
+    : `${BRAND_NAME} Audit Certificate`;
 }
 
 function getTerminalTimestampLabel(envelope: EnvelopeRecord): string {
@@ -2543,7 +2544,7 @@ export async function renderEnvelopeCertificatePdf(
     signers: input.signers,
   });
   pdfDocument.setTitle(`Audit certificate: ${input.envelope.title}`);
-  pdfDocument.setProducer("SignuDoc");
+  pdfDocument.setProducer(BRAND_NAME);
 
   return seal(pdfDocument, "certificate");
 }

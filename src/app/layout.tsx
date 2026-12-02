@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Mulish } from "next/font/google";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const mulish = Mulish({
   display: "swap",
   subsets: ["latin"],
   variable: "--font-ui",
@@ -13,11 +13,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SignuDoc",
+  title: "Vasilkoff Sign",
   description:
-    "Free e-signature software for small businesses. Upload, send, sign — no enterprise circus required.",
+    "Electronic document signing by Vasilkoff. Review and sign agreements securely.",
   icons: {
-    icon: "/icon.svg",
+    apple: "/apple-icon.png",
+    icon: [
+      { type: "image/svg+xml", url: "/icon.svg" },
+      { url: "/favicon.ico" },
+    ],
   },
 };
 
@@ -28,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${plusJakartaSans.variable} antialiased`}>
+      <body className={`${mulish.variable} antialiased`}>
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
